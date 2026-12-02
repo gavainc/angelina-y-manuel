@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Angelina y Manuel//Boda//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:boda-angelina-manuel-20270123@invitacion
+DTSTAMP:20261202T000000Z
+DTSTART:20270123T210000Z
+DTEND:20270124T030000Z
+SUMMARY:Boda de Angelina & Manuel
+LOCATION:Jardín de Eventos Los Arcos\, C. 37 Lote 31\, Leandro Valle\, 97143 Mérida\, Yuc.
+DESCRIPTION:¡Te esperamos para celebrar! 22 años después\, decimos sí. Vestimenta: casual\, cómodo y fresco.\nCómo llegar: https://maps.app.goo.gl/89ii32mWXsASKgGLA
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Mañana es la boda de Angelina & Manuel
+END:VALARM
+END:VEVENT
+END:VCALENDAR
