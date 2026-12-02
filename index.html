@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="angelina-manuel.jpg">
+  <link rel="preload" as="image" href="angelina-manuel.jpg?v=2">
   <style>
     :root {
       --crema: #fff6e6;
@@ -447,7 +447,8 @@
     <div class="photo-wrap">
       <div class="arch-float" id="arch">
         <div class="arch">
-          <img class="photo" id="photo" src="angelina-manuel.jpg" alt="Angelina y Manuel" width="864" height="1150">
+          <img class="photo" id="photo" src="angelina-manuel.jpg?v=2" alt="" width="864" height="1150"
+               onerror="if(!this.dataset.retry){this.dataset.retry=1;var s=this;setTimeout(function(){s.src='angelina-manuel.jpg?r='+Date.now()},1500)}">
         </div>
       </div>
     </div>
