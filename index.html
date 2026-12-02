@@ -365,6 +365,22 @@
     footer .sign { font-family: var(--script); font-size: 3rem; color: var(--bugambilia); line-height: 1.2; }
     footer .sign small { display: block; font-family: var(--sans); font-size: .72rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--turquesa); }
 
+    /* ================= AVISO "DESLIZA PARA VER MÁS" ================= */
+    #scroll-hint {
+      position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); z-index: 39;
+      transform: translate(-50%, 30px); opacity: 0; pointer-events: none;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      padding: 12px 24px 8px; border: none; border-radius: 40px; cursor: pointer;
+      background: var(--bugambilia); color: #fff;
+      font-family: var(--sans); font-size: .9rem; font-weight: 700; letter-spacing: .5px; white-space: nowrap;
+      box-shadow: 0 14px 28px -10px rgba(194, 48, 110, .75), 0 0 0 4px rgba(255, 255, 255, .7);
+      transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1);
+      -webkit-tap-highlight-color: transparent;
+    }
+    #scroll-hint.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+    #scroll-hint svg { width: 26px; height: 18px; animation: nudge 1.4s ease-in-out infinite; }
+    @keyframes nudge { 0%, 100% { transform: translateY(-2px); opacity: .7; } 50% { transform: translateY(5px); opacity: 1; } }
+
     /* ================= MÚSICA ================= */
     #music {
       position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 40;
@@ -410,6 +426,10 @@
   <canvas id="petals" aria-hidden="true"></canvas>
   <canvas id="confetti" aria-hidden="true"></canvas>
 
+  <button id="scroll-hint" type="button" aria-label="Desliza hacia abajo para ver la invitación completa">
+    Desliza para ver más
+    <svg viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3l9 7 9-7"/><path d="M4 10l9 7 9-7" opacity=".55"/></svg>
+  </button>
   <button id="music" aria-label="Pausar música" title="Música">
     <span class="eq"><i></i><i></i><i></i><i></i></span>
   </button>
@@ -654,8 +674,28 @@
           .then(() => document.body.classList.add("started"));
         startPetals();
         setTimeout(() => intro.remove(), 1800);
+        setTimeout(showScrollHint, 3500); // aviso para bajar, cuando ya se ve la portada
       }, T[3]);
     }, { once: true });
+
+    /* ============ AVISO PARA DESLIZAR (pensado en quien no sabe que hay más abajo) ============ */
+    const scrollHint = $("scroll-hint");
+    let hintDone = false;
+    function showScrollHint() {
+      if (hintDone || window.scrollY > 80) return; // si ya bajó solo, no hace falta
+      scrollHint.classList.add("show");
+    }
+    function hideScrollHint() {
+      hintDone = true;
+      scrollHint.classList.remove("show");
+    }
+    // Al tocarlo, baja solo hasta "Nuestra historia"
+    scrollHint.addEventListener("click", () => {
+      hideScrollHint();
+      $("historia").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    // Desaparece en cuanto la persona empieza a bajar
+    addEventListener("scroll", () => { if (window.scrollY > 80) hideScrollHint(); }, { passive: true });
 
     /* ============ PÉTALOS DE BUGAMBILIA ============ */
     function startPetals() {
